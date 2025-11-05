@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>隨機 Wordwall 測驗 - 生成式AI學習夥伴挑戰</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial;
+      background: linear-gradient(135deg, #f7fbff, #e6f3ff);
+      color: #123;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(10,30,60,0.08);
+      padding: 28px;
+      text-align: center;
+    }
+    h1 { color:#0b66b3; margin: 6px 0 12px; font-size: 24px; }
+    p { margin: 8px 0 18px; color:#334; font-size:16px; }
+    .btn {
+      display: inline-block;
+      background:#0b66b3;
+      color:white;
+      border:none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(11,102,179,0.14); }
+    .result {
+      margin-top: 20px;
+      font-size:18px;
+      color:#0a3a66;
+      min-height: 40px;
+    }
+    .note { margin-top:12px; color:#556; font-size:13px; }
+    footer { margin-top:18px; color:#789; font-size:13px; }
+    .smalllink { color:#0b66b3; text-decoration:underline; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>📘 生成式AI學習夥伴挑戰</h1>
+    <p>系統會隨機分配你到 5 組其中之一的 Wordwall 測驗。<br>按下「開始挑戰」即可獲得分組並自動前往測驗頁面。</p>
+
+    <button id="startBtn" class="btn" onclick="startActivity()">開始挑戰</button>
+
+    <div id="result" class="result" aria-live="polite"></div>
+    <div class="note">提示：若自動跳轉失敗，頁面會顯示對應的連結供你手動點選。</div>
+
+    <footer>
+      主辦：你的課程／老師名稱（可編輯） • 若需協助請聯絡老師
+    </footer>
+  </div>
+
+  <script>
+    // ====== 替換成你的五個 Wordwall 連結（我已幫你放好） ======
+    const LINKS = [
+      { url: "https://wordwall.net/resource/100763646", name: "第 1 組" },
+      { url: "https://wordwall.net/resource/100702179", name: "第 2 組" },
+      { url: "https://wordwall.net/resource/100762664", name: "第 3 組" },
+      { url: "https://wordwall.net/resource/101171812", name: "第 4 組" },
+      { url: "https://wordwall.net/resource/101174933", name: "第 5 組" }
+    ];
+
+    // 隨機選一組並執行轉向
+    function startActivity() {
+      // 隨機 index
+      const idx = Math.floor(Math.random() * LINKS.length);
+      const selected = LINKS[idx];
+
+      // 顯示結果並給手動連結（若自動跳轉被瀏覽器擋住）
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `🎉 你被分配到 <strong>${selected.name}</strong>！<br>3 秒後將自動前往測驗頁面...<br><br>若未自動跳轉，請 <a href="${selected.url}" target="_blank" rel="noopener" class="smalllink">點此手動前往測驗</a>。`;
+
+      // 隱藏按鈕避免重複點擊
+      document.getElementById("startBtn").disabled = true;
+      document.getElementById("startBtn").style.opacity = 0.6;
+
+      // 3 秒後自動跳轉（使用 window.open 可避免部分瀏覽器阻擋）
+      setTimeout(() => {
+        try {
+          // 優先用 location.href（同頁跳轉）
+          window.location.href = selected.url;
+        } catch(e) {
+          // 備援：開新視窗
+          window.open(selected.url, "_blank", "noopener");
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
